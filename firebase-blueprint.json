@@ -1,0 +1,466 @@
+{
+  "entities": {
+    "Employer": {
+      "title": "Employer",
+      "description": "Target engineering organization in the candidate's employer directory.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "scaleCategory": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "techFocus": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "targetDecisionMakers": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "outreachChannels": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "websiteUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "scaleCategory",
+        "techFocus",
+        "targetDecisionMakers",
+        "outreachChannels",
+        "createdAt"
+      ]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "Recruiter, hiring manager, or referral contact linked to an employer.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "employerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "roleTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "employerId",
+        "fullName",
+        "roleTitle",
+        "createdAt"
+      ]
+    },
+    "ResumeVersion": {
+      "title": "ResumeVersion",
+      "description": "Immutable resume version record with extracted PDF text for ATS alignment.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "versionCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "storagePath": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "extractedText": {
+          "type": "string",
+          "maxLength": 30000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "versionCode",
+        "fileName",
+        "storagePath",
+        "createdAt"
+      ]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Core internship application record with composite key, lifecycle status, and operational clocks.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recordKey": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "employerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "divisionUnit": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "positionTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "termPeriod": {
+          "type": "string",
+          "enum": ["Summer 2027", "Fall 2027", "Spring 2028", "Immediate"]
+        },
+        "primarySkillCluster": {
+          "type": "string",
+          "enum": [
+            "Agentic AI",
+            "Software Engineering",
+            "Cloud/DevOps",
+            "FinTech",
+            "Data Engineering",
+            "Cybersecurity",
+            "Embedded/IoT"
+          ]
+        },
+        "acquisitionChannel": {
+          "type": "string",
+          "enum": [
+            "University Portal",
+            "LinkedIn",
+            "Direct Referral",
+            "Employer Website",
+            "Career Fair",
+            "IEEE Directory"
+          ]
+        },
+        "directApplicationUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "jobDescriptionSnapshot": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "workAuthorization": {
+          "type": "string",
+          "enum": [
+            "Direct Auth Required",
+            "Sponsorship Provided",
+            "CPT/OPT Eligible"
+          ]
+        },
+        "resumeVersionId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "dateDiscovered": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "applicationDeadline": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "dateSubmitted": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lifecycleStatus": {
+          "type": "string",
+          "enum": [
+            "Wishlist",
+            "Applied",
+            "OA Scheduled",
+            "Recruiter Screen",
+            "Technical Interview",
+            "Offer Extended",
+            "Offer Accepted",
+            "Rejected",
+            "Withdrawn",
+            "Ghosted"
+          ]
+        },
+        "assessmentDueDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "assessmentSubmittedDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "offerDecisionWindow": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "primaryContactId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "primaryContactEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lastFollowUpAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "nextActionRequired": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "recordKey",
+        "companyName",
+        "positionTitle",
+        "termPeriod",
+        "primarySkillCluster",
+        "acquisitionChannel",
+        "directApplicationUrl",
+        "workAuthorization",
+        "dateDiscovered",
+        "lifecycleStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable audit trail for lifecycle transitions, follow-ups, and AI prep briefs.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "applicationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "RECORD_INITIALIZED",
+            "LIFECYCLE_STAGE_TRANSITION",
+            "AI_PREP_BRIEF_GENERATED",
+            "FOLLOW_UP_LOGGED",
+            "WEEKLY_AUDIT_AUTO_GHOST",
+            "JOB_SNAPSHOT_ARCHIVED"
+          ]
+        },
+        "previousStatus": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "newStatus": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "applicationId",
+        "eventType",
+        "details",
+        "createdAt"
+      ]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Private candidate profile, appearance preference, and operational clock SLA thresholds.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "candidateName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "candidateDegree": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "university": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "defaultResume": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "followUpThresholdDays": {
+          "type": "integer"
+        },
+        "staleWishlistDays": {
+          "type": "integer"
+        },
+        "archiveThresholdDays": {
+          "type": "integer"
+        },
+        "dailyLogDone": {
+          "type": "boolean"
+        },
+        "weeklyAuditDone": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "candidateName",
+        "theme",
+        "followUpThresholdDays",
+        "staleWishlistDays",
+        "archiveThresholdDays",
+        "dailyLogDone",
+        "weeklyAuditDone",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/employers/{employerId}": {
+      "schema": { "$ref": "#/entities/Employer" },
+      "description": "User-scoped target employers directory."
+    },
+    "/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/Contact" },
+      "description": "User-scoped recruiter and decision-maker contacts linked to employers."
+    },
+    "/resumeVersions/{resumeId}": {
+      "schema": { "$ref": "#/entities/ResumeVersion" },
+      "description": "User-scoped resume versions with extracted PDF text."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "User-scoped internship application records."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Immutable activity and AI brief logs linked to applications."
+    },
+    "/userSettings/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Private candidate profile and SLA settings keyed by auth UID."
+    }
+  }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadence Clipper</title>
+    <style>
+      body {
+        width: 340px;
+        margin: 0;
+        padding: 16px;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #faf8ff;
+        color: #1a1b23;
+      }
+      h1 {
+        font-size: 15px;
+        margin: 0 0 12px;
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: #434655;
+      }
+      input,
+      select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        margin-bottom: 10px;
+        border: 1px solid #c4c5d7;
+        border-radius: 6px;
+        font-size: 12px;
+      }
+      button {
+        width: 100%;
+        padding: 9px 12px;
+        background: #0037b0;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #status {
+        margin-top: 10px;
+        font-size: 11px;
+        color: #434655;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Cadence — Clip to Wishlist</h1>
+    <form id="clip-form">
+      <label for="company">Company Name</label>
+      <input id="company" required placeholder="e.g., WSO2" />
+
+      <label for="position">Position Title</label>
+      <input id="position" required placeholder="e.g., Software Engineering Intern" />
+
+      <label for="url">Direct Application URL</label>
+      <input id="url" type="url" required placeholder="https://..." />
+
+      <label for="term">Term Period</label>
+      <select id="term">
+        <option value="Summer 2027">Summer 2027</option>
+        <option value="Fall 2027">Fall 2027</option>
+        <option value="Spring 2028">Spring 2028</option>
+        <option value="Immediate">Immediate</option>
+      </select>
+
+      <button type="submit">Save Role to Cadence</button>
+      <div id="status"></div>
+    </form>
+    <script type="module" src="popup.ts"></script>
+  </body>
+</html>

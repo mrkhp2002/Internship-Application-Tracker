@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings &amp; Profile — Editorial Tabs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ed-ground': '#FBF9F5',
+            'ed-surface': '#FFFFFF',
+            'ed-linen': '#F4EFE6',
+            'ed-ink': '#1C1917',
+            'ed-ink-muted': '#57534E',
+            'ed-border': '#E2DDD3',
+            'ed-forest': '#1B4332',
+            'ed-on-forest': '#FFFFFF',
+            'ed-terracotta': '#C2410C',
+            'ed-mint-soft': '#D8F3DC',
+            'ed-on-mint': '#1B4332',
+          },
+          fontFamily: {
+            'serif': ['"Fraunces"', 'Georgia', 'serif'],
+            'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-ed-ground text-ed-ink font-sans antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-ed-ground" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="bg-ed-surface border-b border-ed-border px-8 py-4">
+      <div class="max-w-[1120px] mx-auto flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <a href="../analytics-alerts-editorial/AnalyticsAlertsEditorial.html" class="font-serif text-[20px] font-bold text-ed-ink">Cadence</a>
+          <nav class="hidden md:flex items-center gap-1">
+            <a href="../analytics-alerts-editorial/AnalyticsAlertsEditorial.html" class="px-3 py-1.5 rounded-full text-ed-ink-muted hover:bg-ed-linen text-[13px]">Overview</a>
+            <a href="#" class="px-3 py-1.5 rounded-full bg-ed-forest text-ed-on-forest text-[13px] font-semibold">Preferences</a>
+          </nav>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;ed-save&#39;).classList.remove(&#39;hidden&#39;)" class="px-4 py-2 rounded-full bg-ed-terracotta text-ed-on-forest text-[13px] font-semibold">Save Changes</button>
+      </div>
+    </header>
+
+    <main class="max-w-[1120px] w-full mx-auto px-8 py-8 flex flex-col gap-8">
+      <div id="ed-save" class="hidden px-4 py-3 rounded-xl bg-ed-mint-soft text-ed-on-mint text-[13px] font-semibold">Preferences saved to your campaign profile.</div>
+
+      <section class="bg-ed-surface border border-ed-border rounded-xl p-6 flex flex-wrap items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB082IEwmU1S6LQXI6O7TUMw9MajRmkCm_dL3JUbYUACe6XqKfx4U_jO4laBN6GEKpCNDkat-YBxCT94T0X778sADrp61e7u1Lycry7FkoEyP3fSNTP8Ews0XUZelDAmj3K6q8fmsk0CG83IAG7ZSYxn8iFvHUJqWNXA9erTYJd-en0prmvEqeyaYSVE54hLQDny8ynK1e7cEgXMMBCVpyPi10V3ggkLGbKkZ4tA3ftSs9PQNrQCg" alt="Nishan Perera" class="w-16 h-16 rounded-full object-cover border border-ed-border">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-serif text-[26px] font-bold text-ed-ink">Nishan Perera</h1>
+            <p class="text-[14px] text-ed-ink-muted">BSc (Hons) Computer Science · Summer 2027 Internship Campaign</p>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-ed-linen border border-ed-border font-mono text-[12px] text-ed-forest font-semibold">Direct Auth Eligible</span>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <aside class="lg:col-span-4 flex flex-col gap-2">
+          <button type="button" onclick="showTab(&#39;identity&#39;)" class="tab-btn text-left px-4 py-3 rounded-xl bg-ed-forest text-ed-on-forest font-semibold text-[14px]">Candidate Identity</button>
+          <button type="button" onclick="showTab(&#39;clocks&#39;)" class="tab-btn text-left px-4 py-3 rounded-xl bg-ed-surface border border-ed-border text-ed-ink text-[14px]">Clock Thresholds</button>
+          <button type="button" onclick="showTab(&#39;resumes&#39;)" class="tab-btn text-left px-4 py-3 rounded-xl bg-ed-surface border border-ed-border text-ed-ink text-[14px]">Resume Revisions</button>
+        </aside>
+
+        <section class="lg:col-span-8 bg-ed-surface border border-ed-border rounded-xl p-6 flex flex-col gap-6">
+          <div id="tab-identity" class="tab-panel flex flex-col gap-4">
+            <h2 class="font-serif text-[22px] font-bold text-ed-ink">Candidate Identity</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1">
+                <label class="font-mono text-[11px] uppercase text-ed-ink-muted">Target Period</label>
+                <input type="text" value="Summer 2027" class="rounded-lg border border-ed-border bg-ed-ground px-3 py-2 text-[14px]">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label class="font-mono text-[11px] uppercase text-ed-ink-muted">Focus Cluster</label>
+                <input type="text" value="Agentic AI &amp; Systems" class="rounded-lg border border-ed-border bg-ed-ground px-3 py-2 text-[14px]">
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-clocks" class="tab-panel hidden flex flex-col gap-4">
+            <h2 class="font-serif text-[22px] font-bold text-ed-ink">Clock Thresholds</h2>
+            <p class="text-[14px] text-ed-ink-muted">Follow-up overdue after 7 days · Stale wishlist after 5 days · Auto-ghost at 30 days.</p>
+          </div>
+
+          <div id="tab-resumes" class="tab-panel hidden flex flex-col gap-4">
+            <h2 class="font-serif text-[22px] font-bold text-ed-ink">Resume Revisions</h2>
+            <p class="font-mono text-[13px] text-ed-forest">CV_v4.2_Systems.pdf (36% OA) · CV_v4.1_AI.pdf (31% OA)</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script>
+    function showTab(id) {
+      document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.add('hidden'); });
+      document.getElementById('tab-' + id).classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,748 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics &amp; Alerts Dashboard — Cadence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ef260ba599d6b93d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FDE68A',
+        'on-warning-container': '#78350F',
+        'attention': '#9A3412',
+        'on-attention': '#FFFFFF',
+        'attention-container': '#FED7AA',
+        'on-attention-container': '#7C2D12',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#BBF7D0',
+        'on-success-container': '#14532D',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#82F5C1',
+        'light-on-secondary-container': '#003825',
+        'light-tertiary': '#7C2900',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A33900',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FECACA',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F4F6FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#E8EAFF',
+        'light-surface-container-high': '#E0E4FF',
+        'light-surface-container-highest': '#D6DBFF',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12131A',
+        'dark-on-background': '#E3E1EB',
+        'dark-surface': '#12131A',
+        'dark-surface-dim': '#12131A',
+        'dark-surface-bright': '#383940',
+        'dark-surface-container-lowest': '#0D0E14',
+        'dark-surface-container-low': '#1A1B22',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#33343C',
+        'dark-on-surface': '#E3E1EB',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E3E1EB',
+        'dark-inverse-on-surface': '#2F3037',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes cadenceFadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes cadenceDrawerSlide { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+    .animate-enter { animation: cadenceFadeSlide 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .animate-drawer-in { animation: cadenceDrawerSlide 200ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .animate-enter, .animate-drawer-in { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex bg-light-background">
+
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-4">
+      <div class="flex flex-col gap-6">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-2.5 px-2 pt-1">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dataset</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Cadence</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">TRACKER OS v2.4</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center justify-between px-3 py-2 rounded bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">analytics</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+            </span>
+            <span id="sidebar-alert-count" class="font-mono text-mono-sm bg-light-primary-container text-light-on-primary-container px-1.5 py-0.5 rounded-sm tabular-nums" data-design-text-token="mono-sm">6</span>
+          </a>
+
+          <a href="../application-detail/ApplicationDetail.html" class="flex items-center justify-between px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_rows</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Applications</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">48</span>
+          </a>
+
+          <a href="../employers-directory/EmployersDirectory.html" class="flex items-center justify-between px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Employers</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">12</span>
+          </a>
+
+          <a href="#ai-prep" class="flex items-center justify-between px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">neurology</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Prep Hub</span>
+            </span>
+          </a>
+
+          <a href="../settings-profile/SettingsProfile.html" class="flex items-center justify-between px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings &amp; Profile</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Operational Maintenance Cadence -->
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Cadence Status</span>
+          <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">2026-12-04</span>
+        </div>
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="flex items-center gap-1.5 text-light-on-surface">
+              <span class="material-symbols-outlined text-[15px] text-success" aria-hidden="true">check_circle</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Daily Log (5m)</span>
+            </span>
+            <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">Done</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="flex items-center gap-1.5 text-light-on-surface">
+              <span class="material-symbols-outlined text-[15px] text-warning" aria-hidden="true">schedule</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Follow-Up (15m)</span>
+            </span>
+            <span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">2 due</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="flex items-center gap-1.5 text-light-on-surface">
+              <span class="material-symbols-outlined text-[15px] text-light-primary" aria-hidden="true">fact_check</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Weekly Audit</span>
+            </span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Fri</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-6 py-4 flex items-center justify-between gap-4">
+        <div class="flex flex-col gap-0.5">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Analytics &amp; Alerts Dashboard</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Unified operational clocks, conversion diagnostics, and outreach cadence for Summer 2027.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">calendar_month</span>
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Summer 2027</span>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openInspector(&#39;New Application Entry&#39;, &#39;Create a new composite Record ID from Company, Role, and URL.&#39;, &#39;NEW_ENTRY&#39;, &#39;2026-12-04&#39;, &#39;Drafting CV_v4.3&#39;, &#39;Fill required schema fields (A–U)&#39;)" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Log Application</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Body -->
+      <main class="p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+
+        <!-- Zone 1: KPI Metrics Strip -->
+        <section aria-label="Pipeline KPI Metrics" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Active Pipeline</h2>
+              <span class="w-7 h-7 rounded bg-light-surface-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">work_history</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-display text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">34</p>
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">48 total sent</span>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">OA Yield Rate</h2>
+              <span class="w-7 h-7 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">terminal</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-display text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">29.2%</p>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">14 OAs · &gt;20% target</span>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Interview Conversion</h2>
+              <span class="w-7 h-7 rounded bg-attention-container text-on-attention-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">groups</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-display text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">18.8%</p>
+              <span class="font-mono text-mono-sm text-attention tabular-nums" data-design-text-token="mono-sm">9 Screen / Tech</span>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col justify-between gap-3 h-full">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Pipeline Velocity</h2>
+              <span class="w-7 h-7 rounded bg-success-container text-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">speed</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-display text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">2.4d</p>
+              <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">Discovery → Apply</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Zone 2: Asymmetric Command Deck -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left 8 Columns: Automated Operational Alerts & Clocks -->
+          <section aria-label="Operational Alerts Queue" class="lg:col-span-8 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Active Operational Clocks</h2>
+                <!-- COMPONENT: badge-numeric -->
+                <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary tabular-nums">
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">6</span>
+                </span>
+              </div>
+
+              <!-- Filter Chips -->
+              <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter alerts">
+                <button type="button" data-filter="all" class="filter-chip px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">All (6)</button>
+                <button type="button" data-filter="critical" class="filter-chip px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Critical (2)</button>
+                <button type="button" data-filter="warning" class="filter-chip px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Follow-Up (2)</button>
+                <button type="button" data-filter="attention" class="filter-chip px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Stale / Due (2)</button>
+              </div>
+            </div>
+
+            <!-- COMPONENT: table-standard -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-4 py-2.5">
+                      <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Company &amp; Role</span>
+                    </th>
+                    <th scope="col" class="px-4 py-2.5">
+                      <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Clock &amp; Alert</span>
+                    </th>
+                    <th scope="col" class="px-4 py-2.5 text-right">
+                      <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Next Action</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="alerts-tbody" class="divide-y divide-light-outline-variant">
+                  <tr data-severity="critical" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer" onclick="openInspector(&#39;LSEG Technology — Low-Latency C++ Intern&#39;, &#39;Offer Extended · Direct Referral · CV_v4.2_Systems.pdf&#39;, &#39;lsegtechnology_lowlatencyc++intern_98412a&#39;, &#39;2026-12-06&#39;, &#39;info@lseg.com&#39;, &#39;Review binding offer terms and compensation before window closes.&#39;)">
+                    <td class="px-4 py-3">
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">LSEG Technology</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Low-Latency C++ Intern · Direct Referral</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <div class="flex flex-col items-start gap-1.5">
+                        <span class="font-mono text-mono-md text-light-error tabular-nums" data-design-text-token="mono-md">Offer Window: 2026-12-06 (2d)</span>
+                        <!-- COMPONENT: badge-critical -->
+                        <span data-component-id="badge-critical" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-light-error-container text-light-on-error-container whitespace-nowrap">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+                          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">CRITICAL: DECISION PENDING</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <button type="button" class="inline-flex items-center justify-center px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change" data-design-text-token="label-lg">Review Offer</button>
+                    </td>
+                  </tr>
+
+                  <tr data-severity="critical" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer" onclick="openInspector(&#39;WSO2 — Agentic AI Engineering Intern&#39;, &#39;OA Scheduled · University Portal · CV_v4.1_AI.pdf&#39;, &#39;wso2_agenticaiintern_44109b&#39;, &#39;2026-12-05&#39;, &#39;university@wso2.com&#39;, &#39;Complete HackerRank / Agentic AI coding assessment before midnight.&#39;)">
+                    <td class="px-4 py-3">
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">WSO2</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Agentic AI Engineering Intern · University Portal</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <div class="flex flex-col items-start gap-1.5">
+                        <span class="font-mono text-mono-md text-light-error tabular-nums" data-design-text-token="mono-md">OA Due: 2026-12-05 (1d)</span>
+                        <!-- COMPONENT: badge-critical -->
+                        <span data-component-id="badge-critical" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-light-error-container text-light-on-error-container whitespace-nowrap">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+                          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">ACTION: ASSESSMENT DUE</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <button type="button" class="inline-flex items-center justify-center px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change" data-design-text-token="label-lg">Start OA</button>
+                    </td>
+                  </tr>
+
+                  <tr data-severity="warning" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer" onclick="openInspector(&#39;Sysco LABS — Cloud &amp; Supply Chain AI Intern&#39;, &#39;Applied · Direct Referral · CV_v4.0_Cloud.pdf&#39;, &#39;syscolabs_cloudsupplychainai_77120c&#39;, &#39;2026-11-24&#39;, &#39;careers-sl@syscolabs.com&#39;, &#39;Send concise 7-day follow-up email to Employer Branding Lead.&#39;)">
+                    <td class="px-4 py-3">
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sysco LABS</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cloud &amp; Supply Chain AI Intern · Direct Referral</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <div class="flex flex-col items-start gap-1.5">
+                        <span class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">Submitted: 2026-11-24 (10d)</span>
+                        <!-- COMPONENT: badge-warning -->
+                        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container whitespace-nowrap">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">FOLLOW-UP OVERDUE</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <button type="button" class="inline-flex items-center justify-center px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change" data-design-text-token="label-lg">Send Follow-Up</button>
+                    </td>
+                  </tr>
+
+                  <tr data-severity="warning" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer" onclick="openInspector(&#39;99x — Cloud-Native Product Intern&#39;, &#39;Applied · LinkedIn · CV_v4.0_Cloud.pdf&#39;, &#39;99x_cloudnativeproduct_30911d&#39;, &#39;2026-11-25&#39;, &#39;university@99x.io&#39;, &#39;Ping Manager - University Relations with portfolio summary link.&#39;)">
+                    <td class="px-4 py-3">
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">99x</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cloud-Native Product Intern · LinkedIn</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <div class="flex flex-col items-start gap-1.5">
+                        <span class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">Submitted: 2026-11-25 (9d)</span>
+                        <!-- COMPONENT: badge-warning -->
+                        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container whitespace-nowrap">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">FOLLOW-UP OVERDUE</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <button type="button" class="inline-flex items-center justify-center px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change" data-design-text-token="label-lg">Send Follow-Up</button>
+                    </td>
+                  </tr>
+
+                  <tr data-severity="attention" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer" onclick="openInspector(&#39;Rootcode — Custom LLM Engineering Intern&#39;, &#39;Wishlist · Career Fair · Unsubmitted&#39;, &#39;rootcode_customllm_11802e&#39;, &#39;2026-11-27&#39;, &#39;careers@rootcode.io&#39;, &#39;Run AI keyword match against posting URL and submit or prune.&#39;)">
+                    <td class="px-4 py-3">
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Rootcode</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Custom LLM Engineering Intern · Career Fair</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <div class="flex flex-col items-start gap-1.5">
+                        <span class="font-mono text-mono-md text-attention tabular-nums" data-design-text-token="mono-md">Discovered: 2026-11-27 (7d)</span>
+                        <!-- COMPONENT: badge-attention -->
+                        <span data-component-id="badge-attention" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-attention-container text-on-attention-container whitespace-nowrap">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">hourglass_top</span>
+                          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">WARN: STALE SAVED ROLE</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <button type="button" class="inline-flex items-center justify-center px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change" data-design-text-token="label-lg">Tailor &amp; Apply</button>
+                    </td>
+                  </tr>
+
+                  <tr data-severity="attention" class="hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer" onclick="openInspector(&#39;IFS — Industrial AI (IFS.ai) Intern&#39;, &#39;Wishlist · IEEE Directory · Unsubmitted&#39;, &#39;ifs_industrialai_55210f&#39;, &#39;2026-12-07&#39;, &#39;universityrelations.lk@ifs.com&#39;, &#39;Finalize resume revision and submit before portal closes.&#39;)">
+                    <td class="px-4 py-3">
+                      <div class="flex flex-col">
+                        <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">IFS</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Industrial AI (IFS.ai) Intern · IEEE Directory</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3">
+                      <div class="flex flex-col items-start gap-1.5">
+                        <span class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">App Closes: 2026-12-07 (3d)</span>
+                        <!-- COMPONENT: badge-warning -->
+                        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container whitespace-nowrap">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                          <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">DUE SOON</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <button type="button" class="inline-flex items-center justify-center px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change" data-design-text-token="label-lg">Finalize CV</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Right 4 Columns: Funnel Conversion & Channel Efficiency -->
+          <aside aria-label="Funnel and Channel Diagnostics" class="lg:col-span-4 flex flex-col gap-6">
+
+            <!-- 9-Stage Pipeline Funnel -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-4">
+              <header class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Pipeline Funnel</h2>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">48 TOTAL</span>
+              </header>
+
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Wishlist / Saved</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">8</span>
+                  </div>
+                  <div class="w-full h-2 rounded-sm bg-light-surface-container-high overflow-hidden">
+                    <div class="h-full bg-light-outline rounded-sm" style="width: 38%;"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Applied</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">14</span>
+                  </div>
+                  <div class="w-full h-2 rounded-sm bg-light-surface-container-high overflow-hidden">
+                    <div class="h-full bg-light-primary rounded-sm" style="width: 66%;"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">OA / Screening Test</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">5</span>
+                  </div>
+                  <div class="w-full h-2 rounded-sm bg-light-surface-container-high overflow-hidden">
+                    <div class="h-full bg-light-primary rounded-sm" style="width: 24%;"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Recruiter &amp; Tech Interview</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">9</span>
+                  </div>
+                  <div class="w-full h-2 rounded-sm bg-light-surface-container-high overflow-hidden">
+                    <div class="h-full bg-light-secondary rounded-sm" style="width: 42%;"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Offer Extended</span>
+                    <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">2</span>
+                  </div>
+                  <div class="w-full h-2 rounded-sm bg-light-surface-container-high overflow-hidden">
+                    <div class="h-full bg-success rounded-sm" style="width: 12%;"></div>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-light-outline-variant flex items-center justify-between">
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Closed (Rejected / Ghosted)</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Channel Efficiency Index -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-3">
+              <header class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Channel Efficiency</h2>
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Interview %</span>
+              </header>
+
+              <div class="divide-y divide-light-outline-variant">
+                <div class="py-2 flex items-center justify-between">
+                  <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Direct Referral</span>
+                  <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">42.9% (6/14)</span>
+                </div>
+                <div class="py-2 flex items-center justify-between">
+                  <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">University Portal</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">21.4% (3/14)</span>
+                </div>
+                <div class="py-2 flex items-center justify-between">
+                  <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Career Fair / IEEE</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">16.7% (2/12)</span>
+                </div>
+                <div class="pt-2 flex items-center justify-between">
+                  <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">LinkedIn Cold</span>
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">12.5% (1/8)</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col justify-between gap-4">
+              <header class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Weekly Dashboard Audit</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2 saved Wishlist roles are older than 7 days. Tailor resumes or prune before Friday.</p>
+              </header>
+              <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">EST. 15 MIN</span>
+                <button type="button" onclick="openInspector(&#39;Weekly Dashboard Audit&#39;, &#39;Review 2 stale Wishlist roles (&gt;7d) and archive 30d+ unanswered rows.&#39;, &#39;AUDIT_2026_W49&#39;, &#39;2026-12-04&#39;, &#39;Self-Review&#39;, &#39;Prune or submit Rootcode &amp; IFS entries&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Run Weekly Audit</span>
+                </button>
+              </footer>
+            </article>
+
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-over Record Inspector Drawer -->
+  <div id="inspector-backdrop" class="hidden fixed inset-0 bg-light-on-background/30 z-40 flex justify-end" onclick="closeInspector()">
+    <aside id="inspector-drawer" class="animate-drawer-in w-full max-w-md min-h-screen bg-light-surface-container-lowest border-l border-light-outline-variant p-6 flex flex-col justify-between gap-6" onclick="event.stopPropagation()">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-light-outline-variant">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-light-primary" data-design-text-token="label-sm">Record Inspector</span>
+            <h2 id="insp-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Record Title</h2>
+            <p id="insp-meta" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Metadata</p>
+          </div>
+          <button type="button" aria-label="Close inspector" onclick="closeInspector()" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Composite Record ID</span>
+            <code id="insp-id" class="font-mono text-mono-md text-light-on-surface break-all" data-design-text-token="mono-md">id</code>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Active Date</span>
+              <span id="insp-date" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">2026-12-04</span>
+            </div>
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Primary Contact</span>
+              <span id="insp-contact" class="font-mono text-mono-sm text-light-on-surface truncate" data-design-text-token="mono-sm">contact</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Next Action Required</span>
+            <p id="insp-action" class="font-body text-body-md text-light-on-surface bg-light-surface-container-low border border-light-outline-variant rounded p-3" data-design-text-token="body-md">Action details</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-light-outline-variant flex items-center justify-end gap-2">
+        <button type="button" onclick="closeInspector()" class="px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Close</button>
+        <button type="button" onclick="completeActiveRow()" class="px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-[transform,background-color] duration-state-change active:scale-[0.98]" data-design-text-token="label-lg">Mark Action Complete</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    var activeRowEl = null;
+
+    (function () {
+      var chips = document.querySelectorAll('.filter-chip');
+      var rows = document.querySelectorAll('#alerts-tbody tr');
+
+      rows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          activeRowEl = row;
+        });
+      });
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var filter = chip.getAttribute('data-filter');
+          chips.forEach(function (c) {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          });
+          chip.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+
+          rows.forEach(function (row) {
+            if (filter === 'all' || row.getAttribute('data-severity') === filter) {
+              row.classList.remove('hidden');
+            } else {
+              row.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeInspector();
+      });
+    })();
+
+    function openInspector(title, meta, id, date, contact, action) {
+      document.getElementById('insp-title').textContent = title;
+      document.getElementById('insp-meta').textContent = meta;
+      document.getElementById('insp-id').textContent = id;
+      document.getElementById('insp-date').textContent = date;
+      document.getElementById('insp-contact').textContent = contact;
+      document.getElementById('insp-action').textContent = action;
+      document.getElementById('inspector-backdrop').classList.remove('hidden');
+    }
+
+    function closeInspector() {
+      document.getElementById('inspector-backdrop').classList.add('hidden');
+    }
+
+    function completeActiveRow() {
+      if (activeRowEl) {
+        var badge = activeRowEl.querySelector('[data-component-type="badge"]');
+        if (badge) {
+          badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-success-container text-on-success-container whitespace-nowrap';
+          badge.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span><span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">ON TRACK</span>';
+        }
+        var btn = activeRowEl.querySelector('button');
+        if (btn) {
+          btn.textContent = 'Completed';
+          btn.className = 'inline-flex items-center justify-center px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg whitespace-nowrap shrink-0';
+        }
+      }
+      closeInspector();
+    }
+  </script>
+
+
+</body></html>

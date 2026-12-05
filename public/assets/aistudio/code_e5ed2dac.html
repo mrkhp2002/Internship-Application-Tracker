@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Detail — Editorial Dossier</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ed-ground': '#FBF9F5',
+            'ed-surface': '#FFFFFF',
+            'ed-linen': '#F4EFE6',
+            'ed-ink': '#1C1917',
+            'ed-ink-muted': '#57534E',
+            'ed-border': '#E2DDD3',
+            'ed-forest': '#1B4332',
+            'ed-on-forest': '#FFFFFF',
+            'ed-terracotta': '#C2410C',
+            'ed-crimson-soft': '#FEE2E2',
+            'ed-on-crimson': '#7F1D1D',
+            'ed-mint-soft': '#D8F3DC',
+            'ed-on-mint': '#1B4332',
+          },
+          fontFamily: {
+            'serif': ['"Fraunces"', 'Georgia', 'serif'],
+            'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-ed-ground text-ed-ink font-sans antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-ed-ground" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Breadcrumb Bar -->
+    <header class="bg-ed-surface border-b border-ed-border px-8 py-4">
+      <div class="max-w-[1200px] mx-auto flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <a href="../analytics-alerts-editorial/AnalyticsAlertsEditorial.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ed-linen border border-ed-border text-ed-ink text-[13px] font-semibold hover:border-ed-forest transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Overview</span>
+          </a>
+          <span class="font-mono text-[12px] text-ed-ink-muted">/ Offer Dossier / LSEG-98412A</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="showNotice(&#39;Extension request drafted for Kavinda Perera.&#39;)" class="px-4 py-2 rounded-full bg-ed-linen border border-ed-border text-ed-ink text-[13px] font-semibold hover:border-ed-forest transition-colors">Request Extension</button>
+          <button type="button" onclick="showNotice(&#39;Offer accepted and logged to your Summer 2027 campaign.&#39;)" class="px-4 py-2 rounded-full bg-ed-forest text-ed-on-forest text-[13px] font-semibold hover:opacity-90 transition-opacity">Accept Offer</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[1200px] w-full mx-auto px-8 py-8 flex flex-col gap-8">
+      <div id="ed-notice" class="hidden px-4 py-3 rounded-xl bg-ed-mint-soft text-ed-on-mint border border-ed-border flex items-center justify-between">
+        <span id="ed-notice-text" class="text-[13px] font-semibold">Saved.</span>
+        <button type="button" onclick="document.getElementById(&#39;ed-notice&#39;).classList.add(&#39;hidden&#39;)" class="font-mono text-[11px] uppercase">Dismiss</button>
+      </div>
+
+      <!-- Hero Dossier Card -->
+      <section class="bg-ed-surface border border-ed-border rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-7 p-8 flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-ed-crimson-soft text-ed-on-crimson font-mono text-[11px] font-semibold uppercase">Offer Window · 2 Days Left</span>
+              <span class="font-mono text-[12px] text-ed-ink-muted tabular-nums">Due 2026-12-06</span>
+            </div>
+            <h1 class="font-serif text-[32px] leading-tight font-bold text-ed-ink">Your LSEG Technology Offer Dossier</h1>
+            <p class="text-[15px] leading-relaxed text-ed-ink-muted">Low-Latency C++ Intern · Financial Surveillance &amp; Trading · Colombo R&amp;D Center (Summer 2027).</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-ed-border">
+            <div class="flex flex-col">
+              <span class="font-mono text-[11px] uppercase text-ed-ink-muted">Channel</span>
+              <span class="text-[14px] font-semibold text-ed-ink">Direct Referral</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-mono text-[11px] uppercase text-ed-ink-muted">Resume Used</span>
+              <span class="font-mono text-[13px] font-semibold text-ed-forest">CV_v4.2_Systems.pdf</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-mono text-[11px] uppercase text-ed-ink-muted">Contact</span>
+              <span class="text-[14px] font-semibold text-ed-ink">Kavinda Perera</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-ed-linen min-h-[260px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfWhkJtcAaUuERso1Kiad7E8iWyY-bzasCyEc2VkkH3gZAYs-d6Gg-CQE9j5N0yc1gNkthUYp5BmonyBaMEo6tOsmtmvWkkAZDZDXkucBsg6MZ0l6NO6oFgrBNqmm9p1doVooTVC0nt2v0ShjSPeUqZUj5TjSxZxAVPBBzew-ldv4bwgtQgvu6_kkyl1xgaLCAvU77ruOZ89M5DZPStWOZXA5eAAcTnQjT0pfBGX04AanupQdDzmG_zRThpN4" alt="Modern glass R&amp;D office" class="w-full h-full object-cover">
+        </div>
+      </section>
+
+      <!-- Two-Column Dossier Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left 7 Cols: Milestones & Interviews -->
+        <section class="lg:col-span-7 bg-ed-surface border border-ed-border rounded-xl p-6 flex flex-col gap-5">
+          <h2 class="font-serif text-[22px] font-bold text-ed-ink">Milestones &amp; Interviews</h2>
+          <div class="flex flex-col gap-4 divide-y divide-ed-border">
+            <div class="pt-1 flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <span class="text-[15px] font-bold text-ed-ink">Formal Written Offer Extended</span>
+                <p class="text-[13px] text-ed-ink-muted">72-hour decision window initiated; compensation &amp; start dates attached.</p>
+              </div>
+              <span class="font-mono text-[12px] text-ed-terracotta font-semibold tabular-nums shrink-0">2026-12-03</span>
+            </div>
+            <div class="pt-4 flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <span class="text-[15px] font-bold text-ed-ink">Technical Systems Panel</span>
+                <p class="text-[13px] text-ed-ink-muted">60-min live C++ memory model, lock-free ring buffer, and latency optimization.</p>
+              </div>
+              <span class="font-mono text-[12px] text-ed-ink-muted tabular-nums shrink-0">2026-11-26</span>
+            </div>
+            <div class="pt-4 flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <span class="text-[15px] font-bold text-ed-ink">Recruiter Alignment Call</span>
+                <p class="text-[13px] text-ed-ink-muted">Confirmed May–August availability and university credit requirements.</p>
+              </div>
+              <span class="font-mono text-[12px] text-ed-ink-muted tabular-nums shrink-0">2026-11-18</span>
+            </div>
+            <div class="pt-4 flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <span class="text-[15px] font-bold text-ed-ink">Online Assessment Completed</span>
+                <p class="text-[13px] text-ed-ink-muted">Submitted 90-minute algorithmic coding test 24 hours early.</p>
+              </div>
+              <span class="font-mono text-[12px] text-ed-ink-muted tabular-nums shrink-0">2026-11-15</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right 5 Cols: Decision Checklist & Outreach -->
+        <aside class="lg:col-span-5 flex flex-col gap-6">
+          <div class="bg-ed-forest text-ed-on-forest rounded-xl p-6 flex flex-col gap-4">
+            <h2 class="font-serif text-[20px] font-bold">Before You Sign</h2>
+            <ul class="flex flex-col gap-2.5 text-[13px]">
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span> Confirm Summer 2027 start &amp; end dates</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span> Verify Direct Auth paperwork</li>
+              <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">radio_button_unchecked</span> Run AI offer term comparison</li>
+            </ul>
+            <button type="button" onclick="showNotice(&#39;AI Offer Review checklist opened.&#39;)" class="w-full py-2 rounded-full bg-ed-surface text-ed-forest font-semibold text-[13px]">Run AI Offer Review</button>
+          </div>
+
+          <div class="bg-ed-linen border border-ed-border rounded-xl p-6 flex flex-col gap-3">
+            <span class="font-mono text-[11px] uppercase text-ed-terracotta font-semibold">Recruiter Contact</span>
+            <span class="text-[15px] font-bold text-ed-ink">Kavinda Perera</span>
+            <span class="text-[13px] text-ed-ink-muted">Manager - Employer Branding &amp; TA</span>
+            <div class="flex items-center justify-between pt-2 border-t border-ed-border">
+              <span class="font-mono text-[12px] text-ed-ink">info@lseg.com</span>
+              <button type="button" onclick="showNotice(&#39;Copied info@lseg.com&#39;)" class="font-semibold text-[12px] text-ed-forest">Copy</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script>
+    function showNotice(msg) {
+      document.getElementById('ed-notice-text').textContent = msg;
+      document.getElementById('ed-notice').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

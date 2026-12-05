@@ -1,0 +1,369 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || data[field] == null || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isRequiredString(data, field, minLen, maxLen) {
+      return (field in data) && data[field] is string && data[field].size() >= minLen && data[field].size() <= maxLen;
+    }
+
+    function isValidLifecycleStatus(status) {
+      return status in [
+        'Wishlist',
+        'Applied',
+        'OA Scheduled',
+        'Recruiter Screen',
+        'Technical Interview',
+        'Offer Extended',
+        'Offer Accepted',
+        'Rejected',
+        'Withdrawn',
+        'Ghosted'
+      ];
+    }
+
+    function isTerminalStatus(status) {
+      return status in ['Offer Accepted', 'Rejected', 'Withdrawn', 'Ghosted'];
+    }
+
+    function isValidTermPeriod(term) {
+      return term in ['Summer 2027', 'Fall 2027', 'Spring 2028', 'Immediate'];
+    }
+
+    function isValidSkillCluster(cluster) {
+      return cluster in [
+        'Agentic AI',
+        'Software Engineering',
+        'Cloud/DevOps',
+        'FinTech',
+        'Data Engineering',
+        'Cybersecurity',
+        'Embedded/IoT'
+      ];
+    }
+
+    function isValidChannel(channel) {
+      return channel in [
+        'University Portal',
+        'LinkedIn',
+        'Direct Referral',
+        'Employer Website',
+        'Career Fair',
+        'IEEE Directory'
+      ];
+    }
+
+    function isValidWorkAuth(authVal) {
+      return authVal in ['Direct Auth Required', 'Sponsorship Provided', 'CPT/OPT Eligible'];
+    }
+
+    // --- Validation Blueprints (Anti-Update-Gap) ---
+    function isValidEmployer(data) {
+      return data.keys().hasAll([
+          'userId', 'name', 'scaleCategory', 'techFocus',
+          'targetDecisionMakers', 'outreachChannels', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'name', 'scaleCategory', 'techFocus',
+          'targetDecisionMakers', 'outreachChannels', 'websiteUrl', 'createdAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isRequiredString(data, 'name', 1, 120)
+        && isRequiredString(data, 'scaleCategory', 1, 120)
+        && isRequiredString(data, 'techFocus', 1, 400)
+        && isRequiredString(data, 'targetDecisionMakers', 1, 250)
+        && isRequiredString(data, 'outreachChannels', 1, 250)
+        && isOptionalString(data, 'websiteUrl', 500)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidContact(data) {
+      return data.keys().hasAll(['userId', 'employerId', 'fullName', 'roleTitle', 'createdAt'])
+        && data.keys().hasOnly([
+          'userId', 'employerId', 'fullName', 'roleTitle',
+          'email', 'linkedinUrl', 'notes', 'createdAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isValidId(data.employerId)
+        && isRequiredString(data, 'fullName', 1, 120)
+        && isRequiredString(data, 'roleTitle', 1, 120)
+        && isOptionalString(data, 'email', 200)
+        && isOptionalString(data, 'linkedinUrl', 500)
+        && isOptionalString(data, 'notes', 1000)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidResumeVersion(data) {
+      return data.keys().hasAll(['userId', 'versionCode', 'fileName', 'storagePath', 'createdAt'])
+        && data.keys().hasOnly([
+          'userId', 'versionCode', 'fileName', 'storagePath', 'extractedText', 'createdAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isRequiredString(data, 'versionCode', 1, 64)
+        && isRequiredString(data, 'fileName', 1, 180)
+        && isRequiredString(data, 'storagePath', 1, 300)
+        && isOptionalString(data, 'extractedText', 30000)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidApplication(data) {
+      return data.keys().hasAll([
+          'userId', 'recordKey', 'companyName', 'positionTitle', 'termPeriod',
+          'primarySkillCluster', 'acquisitionChannel', 'directApplicationUrl',
+          'workAuthorization', 'dateDiscovered', 'lifecycleStatus', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'recordKey', 'employerId', 'companyName', 'divisionUnit',
+          'positionTitle', 'termPeriod', 'primarySkillCluster', 'acquisitionChannel',
+          'directApplicationUrl', 'jobDescriptionSnapshot', 'workAuthorization',
+          'resumeVersionId', 'dateDiscovered', 'applicationDeadline', 'dateSubmitted',
+          'lifecycleStatus', 'assessmentDueDate', 'assessmentSubmittedDate',
+          'offerDecisionWindow', 'primaryContactId', 'primaryContactEmail',
+          'lastFollowUpAt', 'nextActionRequired', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isRequiredString(data, 'recordKey', 3, 200)
+        && data.recordKey.matches('^[a-z0-9_\\-]+$')
+        && isOptionalString(data, 'employerId', 128)
+        && isRequiredString(data, 'companyName', 1, 100)
+        && isOptionalString(data, 'divisionUnit', 100)
+        && isRequiredString(data, 'positionTitle', 1, 100)
+        && isValidTermPeriod(data.termPeriod)
+        && isValidSkillCluster(data.primarySkillCluster)
+        && isValidChannel(data.acquisitionChannel)
+        && isRequiredString(data, 'directApplicationUrl', 1, 500)
+        && isOptionalString(data, 'jobDescriptionSnapshot', 20000)
+        && isValidWorkAuth(data.workAuthorization)
+        && isOptionalString(data, 'resumeVersionId', 128)
+        && isRequiredString(data, 'dateDiscovered', 10, 40)
+        && isOptionalString(data, 'applicationDeadline', 40)
+        && isOptionalString(data, 'dateSubmitted', 40)
+        && isValidLifecycleStatus(data.lifecycleStatus)
+        && isOptionalString(data, 'assessmentDueDate', 40)
+        && isOptionalString(data, 'assessmentSubmittedDate', 40)
+        && isOptionalString(data, 'offerDecisionWindow', 40)
+        && isOptionalString(data, 'primaryContactId', 128)
+        && isOptionalString(data, 'primaryContactEmail', 200)
+        && isOptionalString(data, 'lastFollowUpAt', 40)
+        && isOptionalString(data, 'nextActionRequired', 255)
+        && isOptionalString(data, 'notes', 2000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidActivityLog(data) {
+      return data.keys().hasAll(['userId', 'applicationId', 'eventType', 'details', 'createdAt'])
+        && data.keys().hasOnly([
+          'userId', 'applicationId', 'eventType', 'previousStatus', 'newStatus', 'details', 'createdAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isValidId(data.applicationId)
+        && data.eventType in [
+          'RECORD_INITIALIZED',
+          'LIFECYCLE_STAGE_TRANSITION',
+          'AI_PREP_BRIEF_GENERATED',
+          'FOLLOW_UP_LOGGED',
+          'WEEKLY_AUDIT_AUTO_GHOST',
+          'JOB_SNAPSHOT_ARCHIVED'
+        ]
+        && isOptionalString(data, 'previousStatus', 40)
+        && isOptionalString(data, 'newStatus', 40)
+        && isRequiredString(data, 'details', 1, 10000)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidUserSettings(data) {
+      return data.keys().hasAll([
+          'userId', 'candidateName', 'theme', 'followUpThresholdDays',
+          'staleWishlistDays', 'archiveThresholdDays', 'dailyLogDone',
+          'weeklyAuditDone', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'candidateName', 'candidateDegree', 'university',
+          'defaultResume', 'theme', 'followUpThresholdDays',
+          'staleWishlistDays', 'archiveThresholdDays', 'dailyLogDone',
+          'weeklyAuditDone', 'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isRequiredString(data, 'candidateName', 1, 120)
+        && isOptionalString(data, 'candidateDegree', 180)
+        && isOptionalString(data, 'university', 180)
+        && isOptionalString(data, 'defaultResume', 120)
+        && data.theme in ['light', 'dark']
+        && data.followUpThresholdDays is int && data.followUpThresholdDays >= 1 && data.followUpThresholdDays <= 60
+        && data.staleWishlistDays is int && data.staleWishlistDays >= 1 && data.staleWishlistDays <= 60
+        && data.archiveThresholdDays is int && data.archiveThresholdDays >= 7 && data.archiveThresholdDays <= 180
+        && data.dailyLogDone is bool
+        && data.weeklyAuditDone is bool
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    match /employers/{employerId} {
+      allow get: if isVerifiedUser() && isValidId(employerId) && existing().userId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(employerId)
+        && isValidEmployer(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(employerId)
+        && isValidEmployer(incoming())
+        && existing().userId == request.auth.uid
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'scaleCategory', 'techFocus', 'targetDecisionMakers', 'outreachChannels', 'websiteUrl'
+        ]);
+      allow delete: if isVerifiedUser() && isValidId(employerId) && existing().userId == request.auth.uid;
+    }
+
+    match /contacts/{contactId} {
+      allow get: if isVerifiedUser() && isValidId(contactId) && existing().userId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(contactId)
+        && isValidContact(incoming())
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/employers/$(incoming().employerId))
+        && get(/databases/$(database)/documents/employers/$(incoming().employerId)).data.userId == request.auth.uid;
+      allow update: if isVerifiedUser()
+        && isValidId(contactId)
+        && isValidContact(incoming())
+        && existing().userId == request.auth.uid
+        && incoming().userId == existing().userId
+        && incoming().employerId == existing().employerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName', 'roleTitle', 'email', 'linkedinUrl', 'notes'
+        ]);
+      allow delete: if isVerifiedUser() && isValidId(contactId) && existing().userId == request.auth.uid;
+    }
+
+    match /resumeVersions/{resumeId} {
+      allow get: if isVerifiedUser() && isValidId(resumeId) && existing().userId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(resumeId)
+        && isValidResumeVersion(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(resumeId) && existing().userId == request.auth.uid;
+    }
+
+    match /applications/{applicationId} {
+      allow get: if isVerifiedUser() && isValidId(applicationId) && existing().userId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(applicationId)
+        && isValidApplication(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(applicationId)
+        && isValidApplication(incoming())
+        && existing().userId == request.auth.uid
+        && !isTerminalStatus(existing().lifecycleStatus)
+        && incoming().userId == existing().userId
+        && incoming().recordKey == existing().recordKey
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Lifecycle Stage Transition
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'lifecycleStatus', 'dateSubmitted', 'assessmentSubmittedDate', 'updatedAt'
+          ]) ||
+          // Action 2: Follow-Up & Next Action Update
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'lastFollowUpAt', 'nextActionRequired', 'notes', 'updatedAt'
+          ]) ||
+          // Action 3: Job Description Snapshot Archival
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'jobDescriptionSnapshot', 'updatedAt'
+          ]) ||
+          // Action 4: Full Application Metadata Edit
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'employerId', 'companyName', 'divisionUnit', 'positionTitle',
+            'termPeriod', 'primarySkillCluster', 'acquisitionChannel',
+            'directApplicationUrl', 'jobDescriptionSnapshot', 'workAuthorization',
+            'resumeVersionId', 'applicationDeadline', 'dateSubmitted',
+            'lifecycleStatus', 'assessmentDueDate', 'assessmentSubmittedDate',
+            'offerDecisionWindow', 'primaryContactId', 'primaryContactEmail',
+            'lastFollowUpAt', 'nextActionRequired', 'notes', 'updatedAt'
+          ])
+        );
+      allow delete: if isVerifiedUser() && isValidId(applicationId) && existing().userId == request.auth.uid;
+    }
+
+    match /activityLogs/{logId} {
+      allow get: if isVerifiedUser() && isValidId(logId) && existing().userId == request.auth.uid;
+      allow list: if isVerifiedUser() && resource.data.userId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(logId)
+        && isValidActivityLog(incoming())
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/applications/$(incoming().applicationId))
+        && get(/databases/$(database)/documents/applications/$(incoming().applicationId)).data.userId == request.auth.uid;
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(logId) && existing().userId == request.auth.uid;
+    }
+
+    match /userSettings/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && userId == request.auth.uid;
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidUserSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidUserSettings(incoming())
+        && incoming().userId == existing().userId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'candidateName', 'candidateDegree', 'university', 'defaultResume',
+          'theme', 'followUpThresholdDays', 'staleWishlistDays',
+          'archiveThresholdDays', 'dailyLogDone', 'weeklyAuditDone', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+  }
+}

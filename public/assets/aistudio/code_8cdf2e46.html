@@ -1,0 +1,381 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics &amp; Alerts Dashboard (Editorial Variant) — Cadence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ed-ground': '#FBF9F5',
+            'ed-surface': '#FFFFFF',
+            'ed-linen': '#F4EFE6',
+            'ed-linen-deep': '#EAE3D5',
+            'ed-ink': '#1C1917',
+            'ed-ink-muted': '#57534E',
+            'ed-border': '#E2DDD3',
+            'ed-forest': '#1B4332',
+            'ed-forest-hover': '#143325',
+            'ed-on-forest': '#FFFFFF',
+            'ed-mint-soft': '#D8F3DC',
+            'ed-on-mint': '#1B4332',
+            'ed-terracotta': '#C2410C',
+            'ed-terracotta-soft': '#FFEDD5',
+            'ed-on-terracotta': '#7C2D12',
+            'ed-crimson': '#B91C1C',
+            'ed-crimson-soft': '#FEE2E2',
+            'ed-on-crimson': '#7F1D1D',
+            'ed-ochre': '#B45309',
+            'ed-ochre-soft': '#FEF3C7',
+            'ed-on-ochre': '#78350F',
+          },
+          fontFamily: {
+            'serif': ['"Fraunces"', 'Georgia', 'serif'],
+            'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes edFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes edSlideIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+    .animate-ed-enter { animation: edFadeUp 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .animate-ed-drawer { animation: edSlideIn 200ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .animate-ed-enter, .animate-ed-drawer { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body class="bg-ed-ground text-ed-ink font-sans antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-ed-ground" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Horizontal Navigation Bar -->
+    <header class="bg-ed-surface border-b border-ed-border px-8 py-3.5 sticky top-0 z-30">
+      <div class="max-w-[1360px] mx-auto flex items-center justify-between gap-6">
+        <!-- Brand + Nav Links -->
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2.5 shrink-0">
+            <div class="w-8 h-8 rounded-lg bg-ed-forest text-ed-on-forest flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">eco</span>
+            </div>
+            <span class="font-serif text-[20px] font-bold text-ed-ink tracking-tight">Cadence</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+            <a href="#" class="px-3.5 py-1.5 rounded-full bg-ed-forest text-ed-on-forest text-[13px] font-semibold whitespace-nowrap">Overview</a>
+            <a href="../application-detail/ApplicationDetail.html" class="px-3.5 py-1.5 rounded-full text-ed-ink-muted hover:bg-ed-linen hover:text-ed-ink text-[13px] font-medium transition-colors whitespace-nowrap">Applications (48)</a>
+            <a href="../employers-directory/EmployersDirectory.html" class="px-3.5 py-1.5 rounded-full text-ed-ink-muted hover:bg-ed-linen hover:text-ed-ink text-[13px] font-medium transition-colors whitespace-nowrap">Target Employers (12)</a>
+            <a href="../settings-profile/SettingsProfile.html" class="px-3.5 py-1.5 rounded-full text-ed-ink-muted hover:bg-ed-linen hover:text-ed-ink text-[13px] font-medium transition-colors whitespace-nowrap">Preferences</a>
+          </nav>
+        </div>
+
+        <!-- Right Actions + Candidate Avatar -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" onclick="openInspector(&#39;Log New Internship&#39;, &#39;Create a normalized record with composite ID&#39;, &#39;NEW_ENTRY&#39;, &#39;2026-12-04&#39;, &#39;Drafting CV_v4.3&#39;, &#39;Paste official posting URL before link rotation.&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ed-terracotta text-ed-on-forest hover:opacity-90 text-[13px] font-semibold transition-opacity whitespace-nowrap">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span>Add Opportunity</span>
+          </button>
+
+          <a href="../settings-profile/SettingsProfile.html" class="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-full bg-ed-linen border border-ed-border hover:border-ed-forest transition-colors">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB082IEwmU1S6LQXI6O7TUMw9MajRmkCm_dL3JUbYUACe6XqKfx4U_jO4laBN6GEKpCNDkat-YBxCT94T0X778sADrp61e7u1Lycry7FkoEyP3fSNTP8Ews0XUZelDAmj3K6q8fmsk0CG83IAG7ZSYxn8iFvHUJqWNXA9erTYJd-en0prmvEqeyaYSVE54hLQDny8ynK1e7cEgXMMBCVpyPi10V3ggkLGbKkZ4tA3ftSs9PQNrQCg" alt="Nishan Perera" class="w-7 h-7 rounded-full object-cover">
+            <span class="text-[13px] font-semibold text-ed-ink whitespace-nowrap">Nishan P.</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-[1360px] w-full mx-auto px-8 py-8 flex flex-col gap-8 animate-ed-enter">
+
+      <!-- Hero Editorial Banner + Priority Card -->
+      <section aria-label="Campaign Overview" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left 8 Cols: Editorial Welcome + Visual -->
+        <div class="lg:col-span-8 bg-ed-surface border border-ed-border rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+          <div class="md:col-span-7 p-7 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-[12px] uppercase tracking-wider text-ed-terracotta font-semibold">Summer 2027 Campaign · 2026-12-04</span>
+              <h1 class="font-serif text-[30px] leading-tight font-bold text-ed-ink">Good morning, Nishan. Two clocks need your call today.</h1>
+              <p class="text-[14px] leading-relaxed text-ed-ink-muted">Your LSEG Technology offer window closes in 48 hours, and WSO2&#39;s Agentic AI assessment is due tomorrow. Everything else in your 48-role campaign is mapped below.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 pt-3 border-t border-ed-border">
+              <div class="flex flex-col">
+                <span class="font-serif text-[26px] font-bold text-ed-ink tabular-nums">34</span>
+                <span class="text-[12px] font-medium text-ed-ink-muted">Active Roles</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-serif text-[26px] font-bold text-ed-forest tabular-nums">29.2%</span>
+                <span class="text-[12px] font-medium text-ed-ink-muted">OA Yield</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-serif text-[26px] font-bold text-ed-terracotta tabular-nums">18.8%</span>
+                <span class="text-[12px] font-medium text-ed-ink-muted">Interview Rate</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-serif text-[26px] font-bold text-ed-ink tabular-nums">2.4d</span>
+                <span class="text-[12px] font-medium text-ed-ink-muted">Avg. Velocity</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 bg-ed-linen relative min-h-[240px]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkRYkM3ULKw0s1dMVyGvnF5DVFCfutaI_u1YrYpIGOwAR34nMDq1eOq2pjcPrSwt447KcimMLizMBFg3Awl4fMEf3Pq-cdguYBVcq1-WgLXb3db7CpKVQ0nV3Hy91YyMh5cTu4B1SZk0jqoZQAJquKvfgU67Hav7-5U7RHvOO_ZE_jwg7XLYh00xTcDJaE9_uDCIaP_m5s_uweEwOUUOUIvH36hESZBqzJKf-FNztmRrxXt19ZtrvNJQ" alt="Minimalist engineering workspace illustration" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Urgent Focus Spotlight -->
+        <aside class="lg:col-span-4 bg-ed-forest text-ed-on-forest rounded-xl p-6 flex flex-col justify-between gap-5">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-ed-terracotta text-ed-on-forest font-mono text-[11px] font-semibold uppercase tracking-wide">Decision Pending · 2d Left</span>
+              <span class="font-mono text-[12px] opacity-80 tabular-nums">2026-12-06</span>
+            </div>
+            <h2 class="font-serif text-[22px] leading-snug font-bold">LSEG Technology — Low-Latency C++ Intern</h2>
+            <p class="text-[13px] leading-relaxed opacity-90">Formal written offer received via Direct Referral. Review Colombo R&amp;D start dates and sign off before the 72-hour window expires.</p>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-4 border-t border-white/20">
+            <span class="font-mono text-[12px] opacity-85">CV_v4.2_Systems.pdf</span>
+            <a href="../application-detail/ApplicationDetail.html" class="px-4 py-2 rounded-full bg-ed-surface text-ed-forest font-semibold text-[13px] hover:bg-ed-linen transition-colors whitespace-nowrap">Review Offer</a>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Lower Bento Grid: Action Queue (Left) + Funnel & Channels (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left 8 Cols: Card-Based Action Queue -->
+        <section aria-label="Priority Outreach and Clocks" class="lg:col-span-8 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-serif text-[22px] font-bold text-ed-ink">Outreach &amp; Deadlines Queue</h2>
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter queue">
+              <button type="button" data-filter="all" class="ed-chip px-3 py-1 rounded-full bg-ed-forest text-ed-on-forest text-[12px] font-semibold transition-colors">All (5)</button>
+              <button type="button" data-filter="critical" class="ed-chip px-3 py-1 rounded-full bg-ed-surface border border-ed-border text-ed-ink-muted hover:text-ed-ink text-[12px] font-medium transition-colors">Critical (1)</button>
+              <button type="button" data-filter="warning" class="ed-chip px-3 py-1 rounded-full bg-ed-surface border border-ed-border text-ed-ink-muted hover:text-ed-ink text-[12px] font-medium transition-colors">Follow-Up (2)</button>
+              <button type="button" data-filter="attention" class="ed-chip px-3 py-1 rounded-full bg-ed-surface border border-ed-border text-ed-ink-muted hover:text-ed-ink text-[12px] font-medium transition-colors">Stale / Due (2)</button>
+            </div>
+          </div>
+
+          <div id="ed-queue" class="flex flex-col gap-3">
+            <!-- Item 1 -->
+            <article data-severity="critical" onclick="openInspector(&#39;WSO2 — Agentic AI Engineering Intern&#39;, &#39;OA Scheduled · University Portal · CV_v4.1_AI.pdf&#39;, &#39;wso2_agenticaiintern_44109b&#39;, &#39;2026-12-05&#39;, &#39;university@wso2.com&#39;, &#39;Complete HackerRank / Agentic AI coding assessment before midnight.&#39;)" class="bg-ed-surface border border-ed-border hover:border-ed-forest rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 cursor-pointer transition-colors">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2.5">
+                  <h3 class="text-[15px] font-bold text-ed-ink">WSO2 — Agentic AI Engineering Intern</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-ed-crimson-soft text-ed-on-crimson font-mono text-[11px] font-semibold uppercase">Assessment Due</span>
+                </div>
+                <p class="text-[13px] text-ed-ink-muted">University Portal · Due <span class="font-mono text-ed-crimson font-medium tabular-nums">2026-12-05 (1d)</span></p>
+              </div>
+              <button type="button" class="px-4 py-1.5 rounded-full bg-ed-forest text-ed-on-forest hover:bg-ed-forest-hover text-[13px] font-semibold whitespace-nowrap">Start Assessment</button>
+            </article>
+
+            <!-- Item 2 -->
+            <article data-severity="warning" onclick="openInspector(&#39;Sysco LABS — Cloud &amp; Supply Chain AI Intern&#39;, &#39;Applied · Direct Referral · CV_v4.0_Cloud.pdf&#39;, &#39;syscolabs_cloudsupplychainai_77120c&#39;, &#39;2026-11-24&#39;, &#39;careers-sl@syscolabs.com&#39;, &#39;Send concise 7-day follow-up email to Employer Branding Lead.&#39;)" class="bg-ed-surface border border-ed-border hover:border-ed-forest rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 cursor-pointer transition-colors">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2.5">
+                  <h3 class="text-[15px] font-bold text-ed-ink">Sysco LABS — Cloud &amp; Supply Chain AI</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-ed-ochre-soft text-ed-on-ochre font-mono text-[11px] font-semibold uppercase">Follow-Up Overdue</span>
+                </div>
+                <p class="text-[13px] text-ed-ink-muted">Direct Referral · Submitted <span class="font-mono text-ed-ochre font-medium tabular-nums">2026-11-24 (10d)</span></p>
+              </div>
+              <button type="button" class="px-4 py-1.5 rounded-full bg-ed-linen border border-ed-border text-ed-ink hover:bg-ed-linen-deep text-[13px] font-semibold whitespace-nowrap">Send Follow-Up</button>
+            </article>
+
+            <!-- Item 3 -->
+            <article data-severity="warning" onclick="openInspector(&#39;99x — Cloud-Native Product Intern&#39;, &#39;Applied · LinkedIn · CV_v4.0_Cloud.pdf&#39;, &#39;99x_cloudnativeproduct_30911d&#39;, &#39;2026-11-25&#39;, &#39;university@99x.io&#39;, &#39;Ping Manager - University Relations with portfolio summary link.&#39;)" class="bg-ed-surface border border-ed-border hover:border-ed-forest rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 cursor-pointer transition-colors">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2.5">
+                  <h3 class="text-[15px] font-bold text-ed-ink">99x — Cloud-Native Product Intern</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-ed-ochre-soft text-ed-on-ochre font-mono text-[11px] font-semibold uppercase">Follow-Up Overdue</span>
+                </div>
+                <p class="text-[13px] text-ed-ink-muted">LinkedIn · Submitted <span class="font-mono text-ed-ochre font-medium tabular-nums">2026-11-25 (9d)</span></p>
+              </div>
+              <button type="button" class="px-4 py-1.5 rounded-full bg-ed-linen border border-ed-border text-ed-ink hover:bg-ed-linen-deep text-[13px] font-semibold whitespace-nowrap">Send Follow-Up</button>
+            </article>
+
+            <!-- Item 4 -->
+            <article data-severity="attention" onclick="openInspector(&#39;Rootcode — Custom LLM Engineering Intern&#39;, &#39;Wishlist · Career Fair · Unsubmitted&#39;, &#39;rootcode_customllm_11802e&#39;, &#39;2026-11-27&#39;, &#39;careers@rootcode.io&#39;, &#39;Run AI keyword match against posting URL and submit or prune.&#39;)" class="bg-ed-surface border border-ed-border hover:border-ed-forest rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 cursor-pointer transition-colors">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2.5">
+                  <h3 class="text-[15px] font-bold text-ed-ink">Rootcode — Custom LLM Engineering Intern</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-ed-terracotta-soft text-ed-on-terracotta font-mono text-[11px] font-semibold uppercase">Stale Wishlist</span>
+                </div>
+                <p class="text-[13px] text-ed-ink-muted">Career Fair · Saved <span class="font-mono text-ed-terracotta font-medium tabular-nums">2026-11-27 (7d)</span></p>
+              </div>
+              <button type="button" class="px-4 py-1.5 rounded-full bg-ed-linen border border-ed-border text-ed-ink hover:bg-ed-linen-deep text-[13px] font-semibold whitespace-nowrap">Tailor &amp; Apply</button>
+            </article>
+
+            <!-- Item 5 -->
+            <article data-severity="attention" onclick="openInspector(&#39;IFS — Industrial AI (IFS.ai) Intern&#39;, &#39;Wishlist · IEEE Directory · Unsubmitted&#39;, &#39;ifs_industrialai_55210f&#39;, &#39;2026-12-07&#39;, &#39;universityrelations.lk@ifs.com&#39;, &#39;Finalize resume revision and submit before portal closes.&#39;)" class="bg-ed-surface border border-ed-border hover:border-ed-forest rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 cursor-pointer transition-colors">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2.5">
+                  <h3 class="text-[15px] font-bold text-ed-ink">IFS — Industrial AI (IFS.ai) Intern</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-ed-ochre-soft text-ed-on-ochre font-mono text-[11px] font-semibold uppercase">Closes Soon</span>
+                </div>
+                <p class="text-[13px] text-ed-ink-muted">IEEE Directory · Deadline <span class="font-mono text-ed-ochre font-medium tabular-nums">2026-12-07 (3d)</span></p>
+              </div>
+              <button type="button" class="px-4 py-1.5 rounded-full bg-ed-linen border border-ed-border text-ed-ink hover:bg-ed-linen-deep text-[13px] font-semibold whitespace-nowrap">Finalize CV</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- Right 4 Cols: Funnel & Channel Insights -->
+        <aside aria-label="Funnel and Channel Insights" class="lg:col-span-4 flex flex-col gap-6">
+
+          <!-- Where Interviews Come From -->
+          <article class="bg-ed-surface border border-ed-border rounded-xl p-5 flex flex-col gap-4">
+            <header class="flex items-center justify-between">
+              <h2 class="font-serif text-[18px] font-bold text-ed-ink">Where Interviews Come From</h2>
+              <span class="font-mono text-[11px] uppercase text-ed-ink-muted">Yield %</span>
+            </header>
+
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between text-[13px]">
+                  <span class="font-medium text-ed-ink">Direct Referral</span>
+                  <span class="font-mono font-semibold text-ed-forest tabular-nums">42.9%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-ed-linen overflow-hidden">
+                  <div class="h-full bg-ed-forest rounded-full" style="width: 43%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between text-[13px]">
+                  <span class="font-medium text-ed-ink">University Portal</span>
+                  <span class="font-mono font-semibold text-ed-terracotta tabular-nums">21.4%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-ed-linen overflow-hidden">
+                  <div class="h-full bg-ed-terracotta rounded-full" style="width: 22%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between text-[13px]">
+                  <span class="font-medium text-ed-ink">Career Fair / IEEE</span>
+                  <span class="font-mono font-semibold text-ed-ochre tabular-nums">16.7%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-ed-linen overflow-hidden">
+                  <div class="h-full bg-ed-ochre rounded-full" style="width: 17%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between text-[13px]">
+                  <span class="font-medium text-ed-ink">LinkedIn Cold</span>
+                  <span class="font-mono font-semibold text-ed-ink-muted tabular-nums">12.5%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-ed-linen overflow-hidden">
+                  <div class="h-full bg-ed-ink-muted rounded-full" style="width: 13%;"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Weekly Cadence Card -->
+          <article class="bg-ed-linen border border-ed-border rounded-xl p-5 flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-[11px] uppercase text-ed-terracotta font-semibold">Friday Habit · 15 Min</span>
+              <h3 class="font-serif text-[18px] font-bold text-ed-ink">Weekly Pipeline Audit</h3>
+              <p class="text-[13px] text-ed-ink-muted">Prune saved Wishlist postings older than 7 days and archive 30-day unanswered applications.</p>
+            </div>
+            <button type="button" onclick="openInspector(&#39;Weekly Pipeline Audit&#39;, &#39;Review 2 stale Wishlist roles (&gt;7d) and archive 30d+ unanswered rows.&#39;, &#39;AUDIT_2026_W49&#39;, &#39;2026-12-04&#39;, &#39;Self-Review&#39;, &#39;Prune or submit Rootcode &amp; IFS entries&#39;)" class="w-full py-2 rounded-full bg-ed-forest text-ed-on-forest hover:bg-ed-forest-hover text-[13px] font-semibold transition-colors">Start Weekly Audit</button>
+          </article>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Slide-over Inspector Drawer -->
+  <div id="ed-backdrop" class="hidden fixed inset-0 bg-ed-ink/30 z-40 flex justify-end" onclick="closeInspector()">
+    <aside class="animate-ed-drawer w-full max-w-md min-h-[1024px] bg-ed-surface border-l border-ed-border p-6 flex flex-col justify-between gap-6" onclick="event.stopPropagation()" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-ed-border">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-[11px] uppercase text-ed-terracotta font-semibold">Record Inspector</span>
+            <h2 id="ed-insp-title" class="font-serif text-[20px] font-bold text-ed-ink">Title</h2>
+            <p id="ed-insp-meta" class="text-[13px] text-ed-ink-muted">Meta</p>
+          </div>
+          <button type="button" aria-label="Close inspector" onclick="closeInspector()" class="w-8 h-8 rounded-full bg-ed-linen border border-ed-border flex items-center justify-center text-ed-ink-muted hover:text-ed-ink">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div class="bg-ed-linen border border-ed-border rounded-lg p-3 flex flex-col gap-1">
+            <span class="font-mono text-[11px] uppercase text-ed-ink-muted">Composite Record ID</span>
+            <code id="ed-insp-id" class="font-mono text-[13px] text-ed-ink break-all">id</code>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-ed-linen border border-ed-border rounded-lg p-3 flex flex-col gap-1">
+              <span class="font-mono text-[11px] uppercase text-ed-ink-muted">Active Date</span>
+              <span id="ed-insp-date" class="font-mono text-[13px] text-ed-ink tabular-nums">2026-12-04</span>
+            </div>
+            <div class="bg-ed-linen border border-ed-border rounded-lg p-3 flex flex-col gap-1">
+              <span class="font-mono text-[11px] uppercase text-ed-ink-muted">Contact</span>
+              <span id="ed-insp-contact" class="font-mono text-[12px] text-ed-ink truncate">contact</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <span class="font-mono text-[11px] uppercase text-ed-ink-muted">Next Action</span>
+            <p id="ed-insp-action" class="text-[14px] text-ed-ink bg-ed-linen border border-ed-border rounded-lg p-3">Action</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-ed-border flex items-center justify-end gap-2">
+        <button type="button" onclick="closeInspector()" class="px-4 py-2 rounded-full bg-ed-linen border border-ed-border text-ed-ink text-[13px] font-semibold">Close</button>
+        <button type="button" onclick="closeInspector()" class="px-4 py-2 rounded-full bg-ed-forest text-ed-on-forest text-[13px] font-semibold">Mark Complete</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('.ed-chip');
+      var cards = document.querySelectorAll('#ed-queue article');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var f = chip.getAttribute('data-filter');
+          chips.forEach(function (c) {
+            c.classList.remove('bg-ed-forest', 'text-ed-on-forest', 'font-semibold');
+            c.classList.add('bg-ed-surface', 'border', 'border-ed-border', 'text-ed-ink-muted', 'font-medium');
+          });
+          chip.classList.remove('bg-ed-surface', 'border', 'border-ed-border', 'text-ed-ink-muted', 'font-medium');
+          chip.classList.add('bg-ed-forest', 'text-ed-on-forest', 'font-semibold');
+          cards.forEach(function (card) {
+            if (f === 'all' || card.getAttribute('data-severity') === f) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeInspector();
+      });
+    })();
+
+    function openInspector(title, meta, id, date, contact, action) {
+      document.getElementById('ed-insp-title').textContent = title;
+      document.getElementById('ed-insp-meta').textContent = meta;
+      document.getElementById('ed-insp-id').textContent = id;
+      document.getElementById('ed-insp-date').textContent = date;
+      document.getElementById('ed-insp-contact').textContent = contact;
+      document.getElementById('ed-insp-action').textContent = action;
+      document.getElementById('ed-backdrop').classList.remove('hidden');
+    }
+
+    function closeInspector() {
+      document.getElementById('ed-backdrop').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>

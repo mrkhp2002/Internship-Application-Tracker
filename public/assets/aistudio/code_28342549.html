@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Target Employers — Editorial Grid</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ed-ground': '#FBF9F5',
+            'ed-surface': '#FFFFFF',
+            'ed-linen': '#F4EFE6',
+            'ed-ink': '#1C1917',
+            'ed-ink-muted': '#57534E',
+            'ed-border': '#E2DDD3',
+            'ed-forest': '#1B4332',
+            'ed-on-forest': '#FFFFFF',
+            'ed-terracotta': '#C2410C',
+          },
+          fontFamily: {
+            'serif': ['"Fraunces"', 'Georgia', 'serif'],
+            'sans': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-ed-ground text-ed-ink font-sans antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-ed-ground" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="bg-ed-surface border-b border-ed-border px-8 py-4">
+      <div class="max-w-[1280px] mx-auto flex items-center justify-between gap-4">
+        <a href="../analytics-alerts-editorial/AnalyticsAlertsEditorial.html" class="font-serif text-[20px] font-bold text-ed-ink">Cadence · Employer Network</a>
+        <div class="flex items-center gap-3">
+          <input id="ed-search" type="search" placeholder="Filter 12 employers..." class="rounded-full border border-ed-border bg-ed-ground px-4 py-1.5 text-[13px]">
+          <button type="button" class="px-4 py-2 rounded-full bg-ed-forest text-ed-on-forest text-[13px] font-semibold">Add Company</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-[1280px] w-full mx-auto px-8 py-8 flex flex-col gap-8">
+      <section class="bg-ed-surface border border-ed-border rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-8 p-7 flex flex-col justify-center gap-2">
+          <span class="font-mono text-[11px] uppercase text-ed-terracotta font-semibold">12 Target Engineering Organizations</span>
+          <h1 class="font-serif text-[30px] leading-tight font-bold text-ed-ink">Where Your Outreach Lands</h1>
+          <p class="text-[14px] text-ed-ink-muted">Direct university relations, employer branding, and engineering leadership channels across Sri Lankan R&amp;D hubs and global enterprises.</p>
+        </div>
+        <div class="md:col-span-4 h-44 bg-ed-linen">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfWhkJtcAaUuERso1Kiad7E8iWyY-bzasCyEc2VkkH3gZAYs-d6Gg-CQE9j5N0yc1gNkthUYp5BmonyBaMEo6tOsmtmvWkkAZDZDXkucBsg6MZ0l6NO6oFgrBNqmm9p1doVooTVC0nt2v0ShjSPeUqZUj5TjSxZxAVPBBzew-ldv4bwgtQgvu6_kkyl1xgaLCAvU77ruOZ89M5DZPStWOZXA5eAAcTnQjT0pfBGX04AanupQdDzmG_zRThpN4" alt="Modern R&amp;D hub" class="w-full h-full object-cover">
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <article class="bg-ed-surface border border-ed-border rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div><span class="font-mono text-[11px] text-ed-terracotta uppercase">Global Enterprise</span><h2 class="font-serif text-[20px] font-bold">WSO2</h2><p class="text-[13px] text-ed-ink-muted mt-1">Open-Source Middleware, IAM, Agentic AI Platforms</p></div>
+          <div class="pt-3 border-t border-ed-border font-mono text-[12px] text-ed-forest">university@wso2.com</div>
+        </article>
+        <article class="bg-ed-surface border border-ed-border rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div><span class="font-mono text-[11px] text-ed-terracotta uppercase">MNC Captive Center</span><h2 class="font-serif text-[20px] font-bold">Sysco LABS</h2><p class="text-[13px] text-ed-ink-muted mt-1">Enterprise Cloud, Supply Chain AI, Distributed Systems</p></div>
+          <div class="pt-3 border-t border-ed-border font-mono text-[12px] text-ed-forest">careers-sl@syscolabs.com</div>
+        </article>
+        <article class="bg-ed-surface border border-ed-border rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div><span class="font-mono text-[11px] text-ed-terracotta uppercase">Global Enterprise</span><h2 class="font-serif text-[20px] font-bold">IFS</h2><p class="text-[13px] text-ed-ink-muted mt-1">Industrial AI (IFS.ai), Enterprise ERP, FSM</p></div>
+          <div class="pt-3 border-t border-ed-border font-mono text-[12px] text-ed-forest">universityrelations.lk@ifs.com</div>
+        </article>
+        <article class="bg-ed-surface border border-ed-border rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div><span class="font-mono text-[11px] text-ed-terracotta uppercase">Global Enterprise</span><h2 class="font-serif text-[20px] font-bold">LSEG Technology</h2><p class="text-[13px] text-ed-ink-muted mt-1">Ultra-Low Latency Trading Tech, Financial Surveillance</p></div>
+          <div class="pt-3 border-t border-ed-border font-mono text-[12px] text-ed-forest">info@lseg.com</div>
+        </article>
+        <article class="bg-ed-surface border border-ed-border rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div><span class="font-mono text-[11px] text-ed-terracotta uppercase">AI Scale-Up</span><h2 class="font-serif text-[20px] font-bold">Rootcode</h2><p class="text-[13px] text-ed-ink-muted mt-1">Generative AI, Custom LLMs, Product Engineering</p></div>
+          <div class="pt-3 border-t border-ed-border font-mono text-[12px] text-ed-forest">careers@rootcode.io</div>
+        </article>
+        <article class="bg-ed-surface border border-ed-border rounded-xl p-5 flex flex-col justify-between gap-3">
+          <div><span class="font-mono text-[11px] text-ed-terracotta uppercase">Large Scale-Up</span><h2 class="font-serif text-[20px] font-bold">99x</h2><p class="text-[13px] text-ed-ink-muted mt-1">Product Engineering, Cloud-Native Dev, Agentic AI</p></div>
+          <div class="pt-3 border-t border-ed-border font-mono text-[12px] text-ed-forest">university@99x.io</div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

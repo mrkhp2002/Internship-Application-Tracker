@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Cadence — Internship Job Clipper",
+  "version": "1.0.0",
+  "description": "One-click job posting clipper for the Cadence Internship Application Tracker.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "https://*.linkedin.com/*",
+    "https://boards.greenhouse.io/*",
+    "https://jobs.lever.co/*",
+    "http://localhost:3000/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Clip Internship Role to Cadence"
+  },
+  "background": {
+    "service_worker": "background.ts",
+    "type": "module"
+  }
+}
